@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Escape Room Game</title>
+  <style>
+    body { font-family: Arial; background: black; color: white; text-align: center; }
+    .room { display: none; }
+    .active { display: block; }
+    input { padding: 10px; margin-top: 10px; }
+    button { padding: 10px; }
+  </style>
+</head>
+<body>
+
+<h1>🏚️ Escape The 20 Rooms</h1>
+<div id="game"></div>
+
+<script>
+const rooms = [
+  { hint: "Clock shows 3:15 → add digits", answer: "9" },
+  { hint: "Arrange 4,7,2 in ascending order", answer: "247" },
+  { hint: "Mirror shows 321", answer: "123" },
+  { hint: "Roman numeral XXXX", answer: "40" },
+  { hint: "5 candles, 2 melted", answer: "3" },
+  { hint: "Alphabet order A,C,B", answer: "ABC" },
+  { hint: "Shadow of 9 looks like?", answer: "6" },
+  { hint: "Missing number in grid center", answer: "5" },
+  { hint: "Triangle circle square sides", answer: "304" },
+  { hint: "Hear 5 knocks", answer: "5" },
+  { hint: "I speak without a mouth", answer: "ECHO" },
+  { hint: "RGB order", answer: "123" },
+  { hint: "Absolute of -2", answer: "2" },
+  { hint: "Maze has 4 turns", answer: "4" },
+  { hint: "Count 6 eyes", answer: "6" },
+  { hint: "12,1,2 next?", answer: "3" },
+  { hint: "Binary 101", answer: "5" },
+  { hint: "Music notes count", answer: "7" },
+  { hint: "Reverse 3,2,1", answer: "123" },
+  { hint: "Final: 3+5+7", answer: "15" }
+];
+
+let currentRoom = 0;
+
+function loadRoom() {
+  const game = document.getElementById("game");
+  game.innerHTML = `
+    <div class="room active">
+      <h2>Room ${currentRoom + 1}</h2>
+      <p>🧩 Hint: ${rooms[currentRoom].hint}</p>
+      <input id="answer" placeholder="Enter password" />
+      <br><br>
+      <button onclick="checkAnswer()">Unlock</button>
+      <p id="msg"></p>
+    </div>
+  `;
+}
+
+function checkAnswer() {
+  const input = document.getElementById("answer").value;
+  const msg = document.getElementById("msg");
+
+  if(input.toUpperCase() === rooms[currentRoom].answer) {
+    currentRoom++;
+    if(currentRoom < rooms.length) {
+      loadRoom();
+    } else {
+      document.getElementById("game").innerHTML = "<h2>🎉 You Escaped All Rooms!</h2>";
+    }
+  } else {
+    msg.innerText = "❌ Wrong! Try again";
+  }
+}
+
+loadRoom();
+</script>
+
+</body>
+</html>
